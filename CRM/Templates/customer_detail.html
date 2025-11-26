@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titile %} Customer detail {% endblock %}
+{% block content %}
+ <h1> detail of {{customer.name}}</h1>
+    <h2> Name: {{customer.first_name}}</h2>
+    <h2> Surname: {{customer.last_name}}</h2>
+    <h2> Phone no: {{customer.phone}}</h2>
+    <h2> Email: {{customer.email}}</h2>
+    <img src = "{{customer.photo.url}}" height="100" width="100">
+
+{% endblock %}

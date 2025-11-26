@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %} {% endblock %}
+{% block content %}
+
+<table class="table" border="1" cellpadding="0">
+        <tr>
+            <th> id </th>
+            <th>first_name</th>
+            <th>last_name</th>
+            <th>phone</th>
+            <th>email</th>
+            <th>photo</th>
+        </tr>
+    
+   <tbody>
+{% for cms in cr_data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>
+      <a href="{% url 'CRM:customer_detail' cms.id %}">{{ cms.first_name }}</a>
+    </td>
+    <td>{{ cms.last_name }}</td>
+    <td>{{ cms.phone }}</td>
+    <td>{{ cms.email }}</td>
+    <td>{{ cms.photo }}</td>
+    <td>
+      <img src="{{ cms.photo.url }}" height="100" width="200" alt="{{ cms.first_name }}">
+    </td>
+  </tr>
+{% empty %}
+  <tr><td colspan="7"><h3>No data found</h3></td></tr>
+{% endfor %}
+</tbody>
+{% endblock %}
